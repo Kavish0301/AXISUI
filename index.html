@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Axis Email Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      background: #f4f6fa;
+      color: #1f2937;
+    }
+
+    header {
+      background: #0f172a;
+      color: #fff;
+      padding: 16px 24px;
+      font-size: 20px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #1d4ed8;
+    }
+
+    .container {
+      padding: 24px;
+    }
+
+    /* Summary Cards */
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 13px;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .card p {
+      margin: 8px 0 0;
+      font-size: 26px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+   .filters {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-bottom: 20px;
+      align-items: end;
+    }
+
+    .filters > div {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .filters label {
+      font-size: 12px;
+      color: #475569;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .filters input, .filters select {
+      width: 90%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 14px;
+      background: #fff;
+    }
+
+
+    /* Date-wise Stats */
+    .date-stats {
+      margin-bottom: 20px;
+    }
+
+    .date-stats table {
+      width: 100%;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      border-collapse: collapse;
+    }
+
+    .date-stats th, .date-stats td {
+      padding: 12px 14px;
+      font-size: 14px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: left;
+    }
+
+    .date-stats th {
+      background: #e2e8f0;
+      font-weight: 600;
+    }
+
+    /* Main Table */
+    .table-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1100px;
+    }
+
+    thead {
+      background: #e2e8f0;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      font-size: 14px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    th {
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .badge {
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    .pass {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .fail {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    footer {
+      margin-top: 16px;
+      font-size: 12px;
+      color: #64748b;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span>Axis Email Dashboard</span>
+    <button class="btn">Extract Billing Report</button>
+  </header>
+
+  <div class="container">
+        <!-- Filters -->
+    <div class="filters">
+      <div>
+        <label>From Date</label>
+        <input type="date" />
+      </div>
+      <div>
+        <label>To Date</label>
+        <input type="date" />
+      </div>
+      <div>
+        <label>P9 ID</label>
+        <input type="text" placeholder="Enter P9 ID" />
+      </div>
+      <div>
+        <label>Language Pair</label>
+        <select>
+          <option value="">All</option>
+          <option>EN → HI</option>
+          <option>EN → TA</option>
+          <option>EN → BN</option>
+        </select>
+         <label>Request/Response</label>
+        <select>
+          <option value="">Request</option>
+          <option>Response</option>
+         
+          
+        </select>
+      </div>
+    </div>
+
+    <!-- Summary Section -->
+    <div class="summary">
+      <div class="card">
+        <h3>Total Email Received</h3>
+        <p>128</p>
+      </div>
+      <div class="card">
+        <h3>Total Email Delivered</h3>
+        <p>121</p>
+      </div>
+      <div class="card">
+        <h3>TAT Pass</h3>
+        <p>110</p>
+      </div>
+      <div class="card">
+        <h3>TAT Fail</h3>
+        <p>18</p>
+      </div>
+    </div>
+
+
+
+       <!-- Detailed Table -->
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Sr. No</th>
+            <th>Email Subject Line</th>
+            <th>P9 ID</th>
+            <th>Language Pair</th>
+            <th>Req Time</th>
+            <th>Response Time</th>
+            <th>TAT Status</th>
+            <th>Time Difference</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Axis Monthly Statement Translation</td>
+            <td>P9-1023</td>
+            <td>EN → HI</td>
+            <td>10:15 AM</td>
+            <td>01:45 PM</td>
+            <td><span class="badge pass">TAT Pass</span></td>
+            <td>3 hrs</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Urgent Policy Document</td>
+            <td>P9-1041</td>
+            <td>EN → TA</td>
+            <td>11:00 AM</td>
+            <td>04:30 PM</td>
+            <td><span class="badge fail">TAT Fail</span></td>
+            <td>6 hrs</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer>
+      © 2026 Process9 – Axis Email Monitoring Dashboard
+    </footer>
+  </div>
+</body>
+</html>
